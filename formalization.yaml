@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Monotonicity of the volume of projections of l_p balls"
+  description: >-
+    Let E be a k-dimensional subspace of R^n. The formalization proves that the volume of the
+    orthogonal projection of the unit ball of l_p^n onto E, divided by the volume of the unit ball of
+    l_p^k, is strictly increasing in p on [1, infinity], unless E is spanned by standard basis
+    vectors, in which case it is equal to one for every p. It follows that the projection has at most
+    the volume of the unit ball of l_p^k for p <= 2 and at least this volume for p >= 2, with equality
+    for p different from 2 only for coordinate subspaces. For hyperplanes the monotonicity is a
+    theorem of Barthe and Naor; the question for all subspaces is raised in a survey of Nayar and
+    Tkocz.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.MG, math.FA]
+  msc2020: [52A40, 52A38, 46B20]
+
+sources:
+  - title: "Extremal sections and projections of certain convex bodies: a survey"
+    authors:
+      - "Piotr Nayar"
+      - "Tomasz Tkocz"
+    id: "arXiv:2210.00885"
+    type: paper
+    location: "https://arxiv.org/abs/2210.00885"
+    relationship: independently-proves
+    note: >-
+      Section 3.4 of the survey calls it an interesting open question to find a monotonicity result
+      for projections onto all subspaces. LpProj.projection_ratio_strictMonoOn and
+      LpProj.projection_ratio_eq_one give such a result. The survey does not state it as a
+      conjecture. The proof is presented in this formalization, not in the survey; an unpublished,
+      unrefereed manuscript of the maintainer contains a different proof.
+    author_endorsement: not-contacted
+  - title: "Hyperplane projections of the unit ball of l_p^n"
+    authors:
+      - "Franck Barthe"
+      - "Assaf Naor"
+    id: "doi:10.1007/s00454-001-0066-3"
+    type: paper
+    location: "https://doi.org/10.1007/s00454-001-0066-3"
+    relationship: independently-proves
+    note: >-
+      The known case k = n - 1 of the monotonicity. It is contained in
+      LpProj.projection_ratio_strictMonoOn, which is proved in a different way. The paper was
+      consulted only through the survey arXiv:2210.00885, Theorem 33.
+    author_endorsement: not-contacted
+  - title: "The maximal volume of projections of the cross-polytope"
+    authors:
+      - "Grigory Ivanov"
+    id: "arXiv:2607.12072"
+    type: paper
+    location: "https://arxiv.org/abs/2607.12072"
+    relationship: independently-proves
+    note: >-
+      The known case p = 1 of LpProj.projection_le and LpProj.projection_eq_iff. Nothing from the
+      proof in that paper is used.
+    author_endorsement: not-contacted
+  - title: "Sections of the unit ball of L_p^n"
+    authors:
+      - "Mathieu Meyer"
+      - "Alain Pajor"
+    id: "doi:10.1016/0022-1236(88)90068-7"
+    type: paper
+    location: "https://doi.org/10.1016/0022-1236(88)90068-7"
+    relationship: independently-proves
+    note: >-
+      The inequality LpProj.projection_ge for p > 2 also follows from the theorem on sections in that
+      paper, because the projection contains the section. The theorem on sections is not formalized.
+      The paper was consulted only through the survey arXiv:2210.00885, Theorem 15.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/YK-math/lp-zonoid-rogers-shephard"
+    relationship: adapts
+    note: >-
+      An earlier formalization by the same maintainer. The files on the change of variables and the
+      volume of the bodies, and parts of the file on projections, are adapted from it. The main
+      statements are different.
+
+status:
+  scope: >-
+    The strict monotonicity for all exponents 1 <= p <= infinity and all subspaces that are not
+    coordinate subspaces, the constancy for coordinate subspaces, and the comparison with the unit
+    ball of the same dimension with its equality cases. Not formalized: the consequence for intrinsic
+    volumes, and the results on mixed areas and Prekopa-Leindler integrals of the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated statement, informal proof and informal note"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Checks of the argument and the literature; a different proof of the main theorem, suited to
+        formalization; the Lean development; preparation of the Challenge, Solution, and metadata
+        files
+  notes: >-
+    The proofs, the Lean code, and this documentation were produced primarily by AI systems at
+    the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The coordinates are indexed by a finite type. Exponents and volumes take values in [0, infinity].
+    A coordinate subspace is defined as the set of all vectors vanishing outside some set of
+    coordinates, which is the same as the span of the corresponding standard basis vectors. The
+    subspace zero is allowed and is a coordinate subspace. No mathematical divergence from the
+    informal statements is known.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system read the informal argument and compared it with the formal statements. No human
+    expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: LpProj
+  statements:
+    - source: "Strict monotonicity for subspaces that are not coordinate subspaces (k = n - 1: Barthe and Naor)"
+      lean: LpProj.projection_ratio_strictMonoOn
+      module: Solution
+      status: proved
+    - source: "Coordinate subspaces (elementary)"
+      lean: LpProj.projection_ratio_eq_one
+      module: Solution
+      status: proved
+    - source: "Upper bound for 1 <= p <= 2 (p = 1: Ivanov)"
+      lean: LpProj.projection_le
+      module: Solution
+      status: proved
+    - source: "Lower bound for 2 <= p <= infinity (known, from the theorem of Meyer and Pajor)"
+      lean: LpProj.projection_ge
+      module: Solution
+      status: proved
+    - source: "Equality cases for p different from 2 (p = 1: Ivanov)"
+      lean: LpProj.projection_eq_iff
+      module: Solution
+      status: proved
+    - source: "The volumes of the unit balls are positive and finite (elementary)"
+      lean: LpProj.ballVol_ne_zero_ne_top
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

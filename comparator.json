@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LpProj.projection_ratio_strictMonoOn",
+    "LpProj.projection_ratio_eq_one",
+    "LpProj.projection_le",
+    "LpProj.projection_ge",
+    "LpProj.projection_eq_iff",
+    "LpProj.ballVol_ne_zero_ne_top"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
